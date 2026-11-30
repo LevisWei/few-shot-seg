@@ -40,7 +40,8 @@ Create an environment, then install the matching CUDA wheels and Python dependen
 ```bash
 conda create -n dico-clip python=3.10.4 -y
 conda activate dico-clip
-cd DiCo-CLIP-main
+git clone https://github.com/LevisWei/few-shot-seg.git
+cd few-shot-seg/DiCo-CLIP-main
 
 python -m pip install setuptools==75.1.0
 python -m pip install torch==1.12.1+cu116 torchvision==0.13.1+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
