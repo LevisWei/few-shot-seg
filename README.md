@@ -89,7 +89,7 @@ DiCo-CLIP-main/
         └── val.txt
 ```
 
-The four standard image-list files are included under `lists/`, with provenance and sample counts in [lists/README.md](lists/README.md). Each line contains an image path and a semantic-mask path. The included paths are relative to `data_root`; existing valid absolute paths are also supported. Obtain the images and converted semantic annotations through the preparation resources above. COCO JSON files alone do not provide the semantic PNG masks expected by this implementation.
+The four standard image-list files are included under `lists/`, with provenance and sample counts in [lists/README.md](DiCo-CLIP-main/lists/README.md). Each line contains an image path and a semantic-mask path. The included paths are relative to `data_root`; existing valid absolute paths are also supported. Obtain the images and converted semantic annotations through the preparation resources above. COCO JSON files alone do not provide the semantic PNG masks expected by this implementation.
 
 ### Generate FSS lists and base-class masks
 
