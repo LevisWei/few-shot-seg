@@ -1,0 +1,65 @@
+# DiCo-CLIP, pascal, fold 1, ResNet-50.
+Data:
+  data_root: ./data/pascal/VOCdevkit/VOC2012
+  base_data_root: ./data/pascal/base_annotation/pascal/
+  annotation_root: ./data/pascal/VOCdevkit/VOC2012/Annotations/
+  train_list: ./lists/pascal/voc_sbd_merge_noduplicate.txt
+  val_list: ./lists/pascal/val.txt
+  classes: 2
+
+CLIP:
+  clip_path: ./initmodel/clip/ViT-B-16.pt
+
+Train:
+  train_h: 473
+  train_w: 473
+  val_size: 473
+  scale_min: 0.9
+  scale_max: 1.1
+  rotate_min: -10
+  rotate_max: 10
+  ignore_label: 255
+  padding_label: 255
+  split: 1
+  shot: 5
+  data_set: 'pascal'
+  use_split_coco: False
+  batch_size: 3
+  base_lr: 0.0001
+  pre_weight: ./initmodel/PSPNet/pascal/split1/resnet50/best.pth
+  epochs: 100
+  start_epoch: 0
+  stop_interval: 80
+  index_split: 0
+  power: 0.9
+  momentum: 0.9
+  weight_decay: 0.01
+  warmup: False
+  print_freq: 10
+  save_freq: 10
+  resume: ""
+  evaluate: True
+  SubEpoch_val: True
+  fix_random_seed_val: True
+  batch_size_val: 1
+  resized_val: True
+  ori_resize: True
+  workers: 8
+  fix_bn: True
+  manual_seed: 321
+  seed_deterministic: False
+  zoom_factor: 8
+
+Method:
+  layers: 50
+  vgg: False
+  aux_weight1: 1.0
+  aux_weight2: 1.0
+  low_fea: 'layer2'
+  kshot_trans_dim: 2
+  merge: 'final'
+  merge_tau: 0.9
+
+Test_Finetune:
+  weight: ""
+  ann_type: 'mask'
