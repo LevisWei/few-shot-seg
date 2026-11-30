@@ -1,0 +1,15 @@
+# Install the matching PyTorch / torchvision / MMCV stack from README.md first.
+numpy==1.24.3
+opencv-python==4.10.0.84
+Pillow==11.0.0
+PyYAML==6.0.2
+einops==0.8.0
+ttach==0.0.3
+lxml==5.3.0
+tqdm==4.67.0
+ftfy==6.3.1
+regex==2024.11.6
+packaging==24.1
+setuptools==75.1.0
+tensorboardX==2.6.2.2
+mmsegmentation==0.30.0

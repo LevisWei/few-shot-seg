@@ -1,0 +1,266 @@
+{
+  "project": "DiCo-CLIP",
+  "date": "2026-11-30",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 112,
+      "sha256": "f8878c9eccfa5817073eeff3f42788f4760d478d44d395e2559c02e2df50bb69"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 103,
+      "sha256": "e297f1ce4a88c879a59f78914cbe435ca1e6d943539573a0a35385d3ad378394"
+    },
+    {
+      "path": "clip/__init__.py",
+      "bytes": 20,
+      "sha256": "d7930eb290ebed432116795c91473200d098451a94c0aedd4ae0f934f97955e8"
+    },
+    {
+      "path": "clip/bpe_simple_vocab_16e6.txt.gz",
+      "bytes": 1356917,
+      "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a"
+    },
+    {
+      "path": "clip/clip.py",
+      "bytes": 9730,
+      "sha256": "629b586c1c4b0ccca8fd70d1ea8c03b8a8834b84eb48e16f48a807ec579b8939"
+    },
+    {
+      "path": "clip/clip_text.py",
+      "bytes": 3000,
+      "sha256": "3ef2d112960b7b7a273befce097a4d3e3dd7507ba356658de3bd7cac58dd05df"
+    },
+    {
+      "path": "clip/model.py",
+      "bytes": 26022,
+      "sha256": "eff600fe6eb625d33cb2f1d3cf171d986e1da39e12b04ef10de0170f27f19306"
+    },
+    {
+      "path": "clip/simple_tokenizer.py",
+      "bytes": 4632,
+      "sha256": "d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad"
+    },
+    {
+      "path": "config/coco/coco_split0_resnet50_dico_clip.yaml",
+      "bytes": 1216,
+      "sha256": "7328c6b3315ef7f3dd4ebaa10e3bc4b97c03955a32900f7423d14cf671a934c0"
+    },
+    {
+      "path": "config/coco/coco_split1_resnet50_dico_clip.yaml",
+      "bytes": 1216,
+      "sha256": "7cb22a9d88355fa0430d8c6847878206e838833a4f34e81e38f00def081bd26e"
+    },
+    {
+      "path": "config/coco/coco_split2_resnet50_dico_clip.yaml",
+      "bytes": 1216,
+      "sha256": "911ade2e7d54ced4f75be00a6f0422f1fdc5037fedab9c3abb66b59ee58942a9"
+    },
+    {
+      "path": "config/coco/coco_split3_resnet50_dico_clip.yaml",
+      "bytes": 1216,
+      "sha256": "c2e06b46b11c042e6a6e8c10bf905d624d32f3c5d77f41ceb2ac038953387ddb"
+    },
+    {
+      "path": "config/pascal/pascal_split0_resnet50_dico_clip.yaml",
+      "bytes": 1289,
+      "sha256": "3edb3386f38e09d959d945caae58bd130c98b1bc251f1fb41fa44ad3d10facd3"
+    },
+    {
+      "path": "config/pascal/pascal_split1_resnet50_dico_clip.yaml",
+      "bytes": 1289,
+      "sha256": "70f5e53d9a49c830040595c78af8c78bb0ad3ca9c0f6c54ce57bade23374a044"
+    },
+    {
+      "path": "config/pascal/pascal_split2_resnet50_dico_clip.yaml",
+      "bytes": 1289,
+      "sha256": "a2e0b2f3fcb8fe25412f93a9057dc3202873bbb214f79b594aa02afc414beae2"
+    },
+    {
+      "path": "config/pascal/pascal_split3_resnet50_dico_clip.yaml",
+      "bytes": 1289,
+      "sha256": "917e6cecfd89fcc958c47950490c25e9884818e7f56219bcc4e8050bb08efb9f"
+    },
+    {
+      "path": "model/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/DiCo_CLIP.py",
+      "bytes": 35769,
+      "sha256": "64a62b1d494960c72163318f15a11ed2b2be50546931552fddd88ce086c68110"
+    },
+    {
+      "path": "model/get_cam.py",
+      "bytes": 9004,
+      "sha256": "b8ef8a9299ce02e91ff6ad233410bf59c1eac5386ab2e70439ddd6e5029c6c90"
+    },
+    {
+      "path": "model/MaskMultiheadAttention.py",
+      "bytes": 3606,
+      "sha256": "397a88e1088ae2148f2ab1e56d034d176f4a5e82e300e3ffea29f3371a85dc05"
+    },
+    {
+      "path": "model/PPM.py",
+      "bytes": 780,
+      "sha256": "bb880faf64e9585076204738565fc5e82198dbc217f4d40f97656f20b089ba04"
+    },
+    {
+      "path": "model/PSPNet.py",
+      "bytes": 4416,
+      "sha256": "d45dd15313a0bdb625a2d6bd72651af1876db3049f21170608210045c37f2baf"
+    },
+    {
+      "path": "model/resnet.py",
+      "bytes": 7544,
+      "sha256": "3ac40d4a757390bb983ef1c97371c7edcdef5eeba0b3bcd2735dfb788f9957bb"
+    },
+    {
+      "path": "model/Transformer.py",
+      "bytes": 15148,
+      "sha256": "39eb3f0a981350063ac1df672cfd34a5401f3d08c0e90fdf4d6c094d14edc16d"
+    },
+    {
+      "path": "model/vgg.py",
+      "bytes": 8167,
+      "sha256": "0f1fc7262dd726a5d02c3b5553543f91d82af3d0ea1fca1f26d033fa42e0c1c9"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 773,
+      "sha256": "1478ea350ff246b2e81b07516fce4224b1057ec08563e258e6ec87d94eab07ca"
+    },
+    {
+      "path": "pytorch_grad_cam/__init__.py",
+      "bytes": 53,
+      "sha256": "663c9eebd4a70b8d6d40a3c92e1cfe03d66ffa4bc5d021035fb245c9435c2134"
+    },
+    {
+      "path": "pytorch_grad_cam/activations_and_gradients.py",
+      "bytes": 1951,
+      "sha256": "27b204ee95d94503fa41cbe3b7e54388dd61393bc8b250db810912fb29f802a7"
+    },
+    {
+      "path": "pytorch_grad_cam/base_cam.py",
+      "bytes": 8855,
+      "sha256": "4f582afcf920ab8a88366a100224b99b0661bd0912988bd14be7adff31501d11"
+    },
+    {
+      "path": "pytorch_grad_cam/grad_cam.py",
+      "bytes": 618,
+      "sha256": "41b7c3234fdd0e8427a30e20ceb3eebbcb32f260cebfbac439a454eb057ccd50"
+    },
+    {
+      "path": "pytorch_grad_cam/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pytorch_grad_cam/utils/image.py",
+      "bytes": 2352,
+      "sha256": "e2f679c9d33004e3d49b7e0a1df5c85e00990db1d245043f432440c414cbbedd"
+    },
+    {
+      "path": "pytorch_grad_cam/utils/model_targets.py",
+      "bytes": 2152,
+      "sha256": "91ace16a11e78cc4842804ec3ec0b6b5cc98bd54d957c07f6fb9535b4267df8e"
+    },
+    {
+      "path": "pytorch_grad_cam/utils/svd_on_activations.py",
+      "bytes": 810,
+      "sha256": "5eda5706dfedf77e7408f940de2748fc38e417a9974154e57aa6403f32f3700c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11390,
+      "sha256": "bd0c060c7717127defe81d5b8571a25ec5a4ffe49f0000dc9ea94dad178e8f56"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 309,
+      "sha256": "d101f25ace32f297683236564263cfc338fb4ec0b6afd435f4e65aa0840dc812"
+    },
+    {
+      "path": "test.py",
+      "bytes": 16155,
+      "sha256": "5f8d840aa109c566b894f9c28d71925b95e38737c7660858e191f796d84d9465"
+    },
+    {
+      "path": "test.sh",
+      "bytes": 737,
+      "sha256": "97335b129feee5ceaaef272797d0ee42c3845969ddd04ccad71f4bac939a6d5f"
+    },
+    {
+      "path": "tools/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/check_setup.py",
+      "bytes": 3346,
+      "sha256": "81063f3ab5e7c85f446f8fb4a552f3a4cf945e7089b8cd89141b3afedecf7c34"
+    },
+    {
+      "path": "tools/prepare_data.py",
+      "bytes": 6130,
+      "sha256": "3bc41d2a8abcddac19346cfa61ce5b322a52209500d0541b5550cbe978c703a1"
+    },
+    {
+      "path": "train.py",
+      "bytes": 28209,
+      "sha256": "e6586391181782d3310d6aaadba90ed3f9dbc37039859977c1a7a240589ad840"
+    },
+    {
+      "path": "train.sh",
+      "bytes": 698,
+      "sha256": "0933ea5c687fd101bbc900cbeba53976b0ecf5a2ec9b86b321658171b4065a06"
+    },
+    {
+      "path": "util/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "util/config.py",
+      "bytes": 5645,
+      "sha256": "cbf78b74cb5fb715d075d19c3de3cfcd78495fbc80dccd3ec4c48756bd27244a"
+    },
+    {
+      "path": "util/dataset.py",
+      "bytes": 16380,
+      "sha256": "cde800b18d23f35753876e269a0fa10bf1995fa43394cab1a220f0d514ee6f03"
+    },
+    {
+      "path": "util/get_weak_anns.py",
+      "bytes": 521,
+      "sha256": "a6d77a4daa0612b2ef9c9a5aa07fa412d381ab8a300242b55d766ce84a679b4b"
+    },
+    {
+      "path": "util/runtime.py",
+      "bytes": 1083,
+      "sha256": "7e4b6f2c17c14c1b0292df3a312330dd88d3a8def3147affbf6f15eee9c4a9fb"
+    },
+    {
+      "path": "util/transform.py",
+      "bytes": 15612,
+      "sha256": "f3efb86579594e7da1f70f9d2a6beee1ac124c9688fb6d5d9f255b889d778b7d"
+    },
+    {
+      "path": "util/transform_tri.py",
+      "bytes": 18640,
+      "sha256": "905fe9065f2336742132723d4185331b32b59d57086610f719acf914d82902b3"
+    },
+    {
+      "path": "util/util.py",
+      "bytes": 7592,
+      "sha256": "d81ec8bd0c1666aa8e9fc0ee34f6f15f57630c1a4f023244eb6a04ad43df5e18"
+    },
+    {
+      "path": "utils.py",
+      "bytes": 4777,
+      "sha256": "c1cc7ff646b46feb10b73556cd014bd93b4cbc9d7b4255ae66df47d2ae8c3b06"
+    }
+  ]
+}
