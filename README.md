@@ -24,7 +24,7 @@ Reported results with **ResNet-50 + CLIP ViT-B/16**. All scores are percentages;
 
 ## 1. Environment
 
-Use Linux with a CUDA-enabled GPU. The reference stack is:
+Use Linux with CUDA-enabled GPUs. The reference stack is:
 
 | Component | Version |
 |---|---|
@@ -51,7 +51,7 @@ python -m pip install -r requirements.txt
 
 Keep the repository's local `clip` and `pytorch_grad_cam` packages: they contain changes needed for dense features and CAM generation. Installing a different package under either name is not a replacement for these files.
 
-The released entry points use **one visible GPU**. Select it with `CUDA_VISIBLE_DEVICES`; the shell wrappers accept one physical GPU index.
+Our experiments use **two GPUs jointly for training each fold** and **one GPU for testing**. The number of training GPUs is configurable: use one process per selected GPU and match `--nproc_per_node` to `CUDA_VISIBLE_DEVICES`. The examples below use our two-GPU training setting and single-GPU testing setting.
 
 ## 2. Datasets
 
@@ -145,24 +145,24 @@ python tools/check_setup.py --imports --assets --config config/pascal/pascal_spl
 
 ## 4. Training
 
-There are eight configurations under `config/{pascal,coco}/`, one per dataset/fold pair. Their numerical hyperparameters are retained from the final implementation. The stored defaults are **5-shot, batch size 3**; commands below select shot and batch size explicitly.
+There are eight configurations under `config/{pascal,coco}/`, one per dataset/fold pair. Their numerical hyperparameters are retained from the final implementation. The stored defaults are **5-shot, batch size 3 per GPU**; commands below select shot and batch size explicitly.
 
 **PASCAL-5i, fold 0, 1-shot:**
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python train.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 1 --batch-size 8
+CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.run --standalone --nnodes=1 --nproc_per_node=2 train.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 1 --batch-size 8
 ```
 
 **PASCAL-5i, fold 0, 5-shot:**
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python train.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 5 --batch-size 3
+CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.run --standalone --nnodes=1 --nproc_per_node=2 train.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 5 --batch-size 3
 ```
 
 **COCO-20i, fold 2, 1-shot:**
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python train.py --config config/coco/coco_split2_resnet50_dico_clip.yaml --shot 1 --batch-size 8
+CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.run --standalone --nnodes=1 --nproc_per_node=2 train.py --config config/coco/coco_split2_resnet50_dico_clip.yaml --shot 1 --batch-size 8
 ```
 
 Replace `split0`/`split2` with the required fold.
@@ -170,17 +170,19 @@ Replace `split0`/`split2` with the required fold.
 Shell wrappers are available:
 
 ```bash
-# Arguments: split, dataset, GPU index, shot, optional Python arguments
-sh train.sh split0 pascal 0 1
-sh train.sh split0 pascal 0 5
+# Arguments: split, dataset, comma-separated GPU IDs, shot, optional Python arguments
+sh train.sh split0 pascal 0,1 1
+sh train.sh split0 pascal 0,1 5
 ```
 
-The training wrapper selects batch size **8 for 1-shot** and **3 for 5-shot** when no batch size is supplied. An explicit `--batch-size`, `--batch-size=...`, or `--opts batch_size ...` takes precedence. The YAML defaults remain unchanged; direct `python train.py` commands should continue to specify the intended shot and batch size explicitly.
+The wrapper automatically matches the number of workers to the selected GPUs. Pass `0` for a single-GPU run, `0,1` for two GPUs, or another comma-separated list for more GPUs.
+
+The training wrapper selects batch size **8 per GPU for 1-shot** and **3 per GPU for 5-shot** when no batch size is supplied, giving total batch sizes of **16** and **6** with two GPUs. An explicit `--batch-size`, `--batch-size=...`, or `--opts batch_size ...` takes precedence. The YAML defaults remain unchanged; direct launcher commands should continue to specify the intended shot and per-GPU batch size explicitly.
 
 Other existing YAML values can be overridden with `--opts`, which must be placed last:
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python train.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 1 --batch-size 8 --opts epochs 100
+CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.run --standalone --nnodes=1 --nproc_per_node=2 train.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 1 --batch-size 8 --opts epochs 100
 ```
 
 Checkpoints and logs are saved to:
@@ -193,7 +195,7 @@ Best-checkpoint names distinguish 1-shot and 5-shot. Periodic `epoch_*.pth` file
 
 ## 5. Testing
 
-Testing requires a matching trained DiCo-CLIP checkpoint. Provide its absolute path, a path relative to the repository, or its filename inside the corresponding snapshot directory:
+Testing uses **one GPU** and requires a matching trained DiCo-CLIP checkpoint. Provide its absolute path, a path relative to the repository, or its filename inside the corresponding snapshot directory:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python test.py --config config/pascal/pascal_split0_resnet50_dico_clip.yaml --shot 1 --weight /path/to/checkpoint.pth
