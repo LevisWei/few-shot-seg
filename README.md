@@ -165,18 +165,7 @@ CUDA_VISIBLE_DEVICES=0 python train.py --config config/pascal/pascal_split0_resn
 CUDA_VISIBLE_DEVICES=0 python train.py --config config/coco/coco_split2_resnet50_dico_clip.yaml --shot 1 --batch-size 8
 ```
 
-Replace `split0`/`split2` with the required fold. The following are shared settings:
-
-| Setting | PASCAL-5i | COCO-20i |
-|---|---|---|
-| Input size | 473 × 473 | 473 × 473 |
-| Optimizer | AdamW | AdamW |
-| Base learning rate | 0.0001 | 0.0001 |
-| Weight decay | 0.01 | 0.01 |
-| Maximum epochs | 100 | 50 |
-| Training seed | 321 | 321 |
-
-The configuration also retains the original parameter-group learning-rate multiplier and validation/early-stopping settings. Use the same training batch size and execution setup when comparing runs.
+Replace `split0`/`split2` with the required fold.
 
 Shell wrappers are available:
 
@@ -217,45 +206,6 @@ sh test.sh split0 pascal 0 1 /path/to/checkpoint.pth
 The test script evaluates **10 fixed seeds**, with **1,000 episodes per seed on PASCAL-5i** and **5,000 episodes per seed on COCO-20i**. Report `Mean_mIoU` and, separately, `Mean_FBIoU`. They are different metrics; training-time best validation scores and `Best_mIoU` are not the multi-seed test mean.
 
 Train and evaluate all four folds, then average their mean mIoU values to obtain the cross-fold result. Checkpoints are loaded strictly; runtime-resized positional embeddings are excluded during loading. Renaming the model does not change its parameter keys.
-
-## 6. Final-method settings
-
-The final model is implemented in `model/DiCo_CLIP.py` as `DiCoCLIP`.
-
-| Component | Setting |
-|---|---|
-| CLIP visual layers | indices 10 and 11, i.e. layers 11 and 12 |
-| Background subspace rank | fixed at 4 |
-| Background occupancy threshold | 0.10 |
-| Foreground occupancy threshold | 0.50 |
-| Background suppression | support-reliability weighted |
-| Visual-layer fusion | reliability weighted; equal weights if reliability is absent |
-| Multi-support VVP fusion | shared weights proportional to `1 + reliability` |
-| BSRM / VVP channels | normalized foreground response, background-suppressed response |
-| DRSP / VTP channels | initial CAM response, attention-propagated response |
-
-These are the final settings, without adaptive rank or additional CAM gating. The raw/refined maps are generated once per query, independently of the number of support images.
-
-BSRM diagnostics can be enabled with `model.debug_bsrm = True`. If the target category is missing from a query's annotation, CAM generation emits a warning and returns zero DRSP responses for that sample while preserving the full batch. Check the annotation paths and class IDs if this occurs.
-
-## Repository structure
-
-```text
-DiCo-CLIP-main/
-├── model/DiCo_CLIP.py       # final method
-├── model/get_cam.py         # raw and refined CAMs
-├── model/Transformer.py     # segmentation decoder
-├── model/                  # decoder and frozen-backbone dependencies
-├── clip/                   # project-local CLIP and tokenizer vocabulary
-├── pytorch_grad_cam/        # required local GradCAM implementation
-├── util/                   # dataset, transforms, metrics, config and checkpoints
-├── config/{pascal,coco}/    # final-method configurations
-├── lists/                  # standard image/mask indices; no image data
-├── tools/                  # data preparation and setup checks
-├── train.py / train.sh
-├── test.py / test.sh
-└── requirements.txt
-```
 
 ## Acknowledgments
 
